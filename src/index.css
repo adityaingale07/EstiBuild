@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+
+  /* Core Light Mode Tokens */
+  --bg-canvas: #F0F0EA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F7F7F3;
+  --bg-muted: #E6E6DD;
+
+  --color-primary: #26382F;
+  --color-primary-hover: #1C2B24;
+  --color-primary-soft: rgba(38, 56, 47, 0.08);
+  --text-on-primary: #F7F7F3;
+
+  --color-secondary: #53675A;
+  --color-secondary-soft: rgba(83, 103, 90, 0.12);
+
+  --color-accent: #A17C52;
+  --color-accent-soft: rgba(161, 124, 82, 0.14);
+
+  --text-primary: #242923;
+  --text-secondary: #737A70;
+  --text-muted: #8E958A;
+
+  --border-subtle: #DFDFD6;
+  --border-strong: #C9C9BC;
+
+  /* Semantic Status Tokens (architectural muted palette) */
+  --status-active-bg: rgba(83, 103, 90, 0.12);
+  --status-active-text: #26382F;
+  --status-active-border: rgba(83, 103, 90, 0.28);
+
+  --status-draft-bg: rgba(161, 124, 82, 0.12);
+  --status-draft-text: #7D5B34;
+  --status-draft-border: rgba(161, 124, 82, 0.30);
+
+  --status-done-bg: rgba(38, 56, 47, 0.10);
+  --status-done-text: #26382F;
+  --status-done-border: rgba(38, 56, 47, 0.22);
+
+  --status-danger-bg: rgba(158, 79, 68, 0.10);
+  --status-danger-text: #944439;
+  --status-danger-border: rgba(158, 79, 68, 0.26);
+
+  /* Hero scrim & drafting grid */
+  --hero-scrim-start: rgba(240, 240, 234, 0.96);
+  --hero-scrim-mid: rgba(240, 240, 234, 0.84);
+  --hero-scrim-end: rgba(240, 240, 234, 0.12);
+  --cad-grid-line: rgba(38, 56, 47, 0.055);
+  --shadow-card: 0 1px 2px rgba(36, 41, 35, 0.04), 0 6px 20px rgba(36, 41, 35, 0.03);
+  --shadow-popover: 0 12px 32px rgba(28, 35, 30, 0.12), 0 2px 6px rgba(28, 35, 30, 0.06);
+
+  /* Chart tokens */
+  --chart-1: #26382F;
+  --chart-2: #A17C52;
+  --chart-3: #53675A;
+  --chart-4: #8A9A8E;
+  --chart-grid: rgba(115, 122, 112, 0.18);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Dark Mode Tokens */
+  --bg-canvas: #171C19;
+  --bg-surface: #222B25;
+  --bg-elevated: #29352D;
+  --bg-subtle: #1D2520;
+  --bg-muted: #2F3D34;
+
+  --color-primary: #B58B68;
+  --color-primary-hover: #C49B78;
+  --color-primary-soft: rgba(181, 139, 104, 0.14);
+  --text-on-primary: #171C19;
+
+  --color-secondary: #91A394;
+  --color-secondary-soft: rgba(145, 163, 148, 0.14);
+
+  --color-accent: #B58B68;
+  --color-accent-soft: rgba(181, 139, 104, 0.16);
+
+  --text-primary: #F1F0E9;
+  --text-secondary: #A8B0A7;
+  --text-muted: #7F897F;
+
+  --border-subtle: #313E36;
+  --border-strong: #435449;
+
+  /* Semantic Status Tokens */
+  --status-active-bg: rgba(145, 163, 148, 0.14);
+  --status-active-text: #B8C9BB;
+  --status-active-border: rgba(145, 163, 148, 0.30);
+
+  --status-draft-bg: rgba(181, 139, 104, 0.14);
+  --status-draft-text: #D7B293;
+  --status-draft-border: rgba(181, 139, 104, 0.32);
+
+  --status-done-bg: rgba(145, 163, 148, 0.18);
+  --status-done-text: #E2ECE4;
+  --status-done-border: rgba(145, 163, 148, 0.36);
+
+  --status-danger-bg: rgba(205, 114, 101, 0.14);
+  --status-danger-text: #E6A49B;
+  --status-danger-border: rgba(205, 114, 101, 0.32);
+
+  --hero-scrim-start: rgba(23, 28, 25, 0.94);
+  --hero-scrim-mid: rgba(23, 28, 25, 0.78);
+  --hero-scrim-end: rgba(23, 28, 25, 0.25);
+  --cad-grid-line: rgba(145, 163, 148, 0.06);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+
+  --chart-1: #B58B68;
+  --chart-2: #91A394;
+  --chart-3: #6C8071;
+  --chart-4: #D4B497;
+  --chart-grid: rgba(168, 176, 167, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border-subtle);
+  }
+}
+
+.theme-transition {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+.font-display {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.cad-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--cad-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cad-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom sleek architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
